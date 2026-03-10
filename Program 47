@@ -1,0 +1,21 @@
+class Solution:
+    def missingNumber(self, arr):
+        n = len(arr)
+        
+        # Step 1: Place each number in its correct position (if possible)
+        for i in range(n):
+            # While the current number is in the range [1, n] 
+            # and it is not at its correct index (i.e., arr[i] != i + 1)
+            # and the target position doesn't already have the correct number
+            while 1 <= arr[i] <= n and arr[arr[i] - 1] != arr[i]:
+                # Swap arr[i] with the element at its target index
+                target_idx = arr[i] - 1
+                arr[i], arr[target_idx] = arr[target_idx], arr[i]
+                
+        # Step 2: Find the first index where the number is not i + 1
+        for i in range(n):
+            if arr[i] != i + 1:
+                return i + 1
+                
+        # If all numbers [1, n] are present, the answer is n + 1
+        return n + 1
